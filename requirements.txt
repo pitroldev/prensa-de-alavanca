@@ -1,0 +1,5 @@
+numpy>=2.1
+scipy>=1.15
+playwright>=1.57
+pymupdf>=1.28
+pillow>=12

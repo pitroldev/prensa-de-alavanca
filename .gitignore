@@ -1,0 +1,8 @@
+build/
+__pycache__/
+*.pyc
+*.blend1
+3d/renders/*.png
+3d/video/frames/
+3d/video/test/
+3d/guia/*.png

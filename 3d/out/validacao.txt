@@ -1,0 +1,72 @@
+VALIDAÇÃO GEOMÉTRICA — PRENSA DE ALAVANCA R3
+Fonte: spec/prensa-r3-geometria.json | mm, graus, kg | theta > 0 levanta a empunhadura | pilha padrão 36,30 mm, com o calço de 18 sob G (topo do feltro Z 136,30)
+Detecção com a geometria encolhida 0,05 mm por face; volumes medidos na geometria nominal (interseção booleana).
+
+1) ÂNGULOS
+   theta_min  (braço × longarina A): spec -7,86 | malha nominal -7,86 | analítico -7,86
+              (braço × travessa B X 822–840): malha nominal -7,86
+   theta_open (braço × quina do encosto E): spec 104,97 | malha nominal 104,97 | analítico 104,97
+   contato do prato com a pilha padrão (36,30 mm): theta = 0,430
+   com a bandeja na mesa de entrada a alavanca apoia em theta = -4,01
+
+2) INTERFERÊNCIAS (estático em theta 0, theta de contato, theta_open com bandeja dentro e fora; varredura -7,86 … 104,97, passo 1,0°)
+   theta0_com_pilha              7750 pares, 0 interferência(s); esperados: parafuso na madeira 174, pilha comprimida 1
+   theta_contato_com_pilha       7750 pares, 0 interferência(s); esperados: parafuso na madeira 174
+   theta_open_bandeja_dentro     7750 pares, 0 interferência(s); esperados: parafuso na madeira 174
+   theta_open_bandeja_fora       7750 pares, 0 interferência(s); esperados: parafuso na madeira 174
+   varredura: 117 ângulos; pares móvel × fixo com contato:
+     Q_calco_1_18mm             R_feltro               pilha comprimida           theta -7,86 … 0,14  esperado
+     Q_calco_1_18mm             X_matriz               pilha comprimida           theta -7,86 … -4,86  esperado
+     Q_calco_1_18mm             X_papel                pilha comprimida           theta -7,86 … -4,86  esperado
+   Nenhuma interferência.
+
+3) FOLGAS (mm)
+   braco_prato_Y                                  1,00
+   braco_torre_Y                                  5,00
+   prato_topo_encosto_E_aberta                    10,36
+   prato_topo_encosto_E_min_varredura             9,00
+   prato_topo_encosto_E_min_varredura_theta       90,00
+   prato_batente_O_min                            38,64
+   prato_batente_O_theta                          104,97
+   prato_tiras_S_min                              3,53
+   prato_tiras_S_theta                            -7,86
+   eixo_K_ponta_torre                             4,00
+   altura_livre_prato_aberto_sobre_pilha          38,34
+   altura_total_alavanca_aberta                   1055,45
+   empunhadura_bancada_theta_min                  174,10
+   mao_bancada_theta_min_estimada                 149,10
+   eixo K sempre dentro do contorno das torres: sim (margem mín. 70,47 mm em theta 0,00)
+   furo D2 alinha com K para theta 0,00 … 0,00 (só em theta = 0: sim); desalinhamento no aperto com a pilha padrão 0,300 mm
+   pinos L retidos pelo prato em toda a faixa: sim (margem mín. 25,00 mm)
+   bandeja (sempre no tampo, Z 118–124) para em O: sim (encosto de 6,00 mm de altura); malha: curso 0 sem contato sim, curso −0,5 colide sim
+   exemplos da spec (calços sob G; analítico): o calço para no feltro; folga até o topo das tiras S (Z 127) no contato
+     matriz 3,2   calços 18+6   fundo do calço Z 130,00 (theta 0), contato em theta 0,72, folga às tiras S 3,50
+     matriz 9,0   calços 18     fundo do calço Z 136,00 (theta 0), contato em theta 0,43, folga às tiras S 9,30
+     matriz 18,0  calços 6+3    fundo do calço Z 145,00 (theta 0), contato em theta 0,43, folga às tiras S 18,30
+     matriz 20,5  calços 6      fundo do calço Z 148,00 (theta 0), contato em theta -0,29, folga às tiras S 20,80
+     matriz 23,3  calços 3      fundo do calço Z 151,00 (theta 0), contato em theta -0,57, folga às tiras S 23,60
+   calço × batente O em X (theta_min): 41,62 mm
+
+4) MASSAS (kg) e CENTRO DE MASSA
+   frame                  9,507
+   lever                  4,099
+   platen                 4,443
+   calcos_no_prato        0,583
+   tray                   0,677
+   tray_sem_pilha         0,412
+   pilha                  0,266
+   total                  18,726
+   total_sem_pilha        18,461
+   spec (design.massas_kg): {'prato': 3.3, 'alavanca': 3.6, 'conjunto': 17.0}
+   X do centro de massa: alavanca horizontal 310,0 mm (sem pilha 311,9); alavanca aberta 174,4 mm; apoio na bancada X 0 … 840
+   força na empunhadura que tombaria a prensa para a frente (sem fixar na bancada): 99,2 kgf
+
+5) OBSERVAÇÕES SOBRE A ESPECIFICAÇÃO (nada foi alterado no JSON)
+   - [ajuste] L e K em D1, H1, H2, F1, D2 (todos Ø19): a spec diz que a barra de 3/4" (Ø19,05) "entra justa nas lâminas do prato e gira nos braços e nas torres", mas todos os furos têm o mesmo Ø19,0: no papel é interferência de 0,05 mm no diâmetro também onde a barra precisa girar (H1, H2, D1). Na prática a broca chata abre 19,1–19,4 em compensado e o eixo gira, mas o modelo não tem folga. Sugestão: furar os braços (H1, H2) e as torres (D1) com folga (por exemplo 3/4" e passar a broca duas vezes, ou 20 mm), mantendo F1 justo.
+   - [retenção] eixo K × furo D2 × trava N direita: D2 (Ø19) só fica coaxial com K em theta = 0 (com Ø19 contra 19,05 não há folga para desalinhamento): K entra por D2 na montagem com a alavanca exatamente horizontal. No aperto com a pilha padrão (theta = 0,43°) o desalinhamento é 0,30 mm e K fica preso pela torre; em theta = 0 só a trava N direita segura K, cobrindo 45% da seção dele. A trava N cobre 45% (dir.) e 45% (esq.) da seção dos pinos L; basta para retê-los.
+   - [conferido] calços Q sob G × batente O e tiras S; bandeja × O: com o calço de 18 preso sob G, a menor folga do prato (F, G, Q) até o batente O é 38,64 mm (theta 104,97°, Q_calco_1_18mm × O_batente) e até as tiras S é 3,53 mm (theta -7,86°, Q_calco_1_18mm × S_esquadro_1), em theta_min sem pilha. Nos exemplos da spec o calço para no feltro antes: a menor folga calço × tiras S no contato é 3,50 mm (matriz 3,2 mm, calços 18+6); por isso as tiras S de 3 mm nunca são prensadas. Só sem matriz e com calços grossos (18+6 ou mais) o calço desceria abaixo do topo das tiras (com 18+6 em theta_min o fundo vai a Z 124,53, tiras até Z 127). Em X o calço fica 41,62 mm além de O. A bandeja fica sempre no tampo e encosta 6,00 mm de altura em O, qualquer que seja o calço.
+   - [janela de pilha] stack.window 33–43 mm: pela geometria rígida a face G toca pilhas de 33 mm em theta = -4,30° e de 43 mm em 10,08°; theta_min (-7,86°) deixaria descer até 30,53 mm. A margem até theta_min (3,56°) é o curso reservado à deformação da prensa sob carga, como diz a spec.
+   - [registro] esquadros S do papel: as tiras S do papel têm 3 mm; com matriz de 9 mm a folha fica 6 mm acima delas (o registro só funciona encostando a folha na tira com a mão). Para matriz de 3 mm a altura confere.
+   - [montagem] W1 tampo_em_travessa em X 9: os dois parafusos em X 9 (travessa B de X 0–18) ficam sob o batente O: precisam entrar antes de colar O.
+   - [omissão] W3 e W4: W3 não tem posição na spec (modelado no centro das travas N, comprimento lido do nome); W4 (grampos de colagem) não tem posições e não foi modelado.
+   - [uso] alavanca com a bandeja fora: com a bandeja na mesa de entrada a alavanca só desce até theta = -4,01° (Q_calco_1_18mm × X_papel): não abaixe a alavanca com a bandeja fora.

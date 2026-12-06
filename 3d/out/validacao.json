@@ -1,0 +1,2667 @@
+{
+ "meta": {
+  "spec": "spec/prensa-r3-geometria.json",
+  "revisao": "R3",
+  "unidades": "mm, graus, kg",
+  "theta": "theta > 0 levanta a empunhadura; prato: dX = 40 (cos theta − 1), dZ = 40 sen theta",
+  "shrink_deteccao_mm": 0.05,
+  "shrink_extrapolacao_mm": 0.025,
+  "passo_varredura_graus": 1.0,
+  "metodo": "BVHTree.overlap + contenção com s = 0,05; volume nominal por interseção booleana EXACT (s = 0); batentes por bisseção e extrapolação para folga zero; folgas por distância vértice→superfície",
+  "pilha_padrao": {
+   "calcos": [
+    18.0
+   ],
+   "matriz": 9.0,
+   "papel": 0.3,
+   "feltro": 3.0,
+   "altura_mm": 36.3,
+   "topo_Z": 136.3,
+   "descricao": "calço 18 (compensado) + bandeja 6 + matriz A5 9 (X 75–285, Y 76–224) + papel A4 0,3 + feltro 240×180×3"
+  },
+  "densidades_kg_m3": {
+   "ply": 600.0,
+   "mdf": 750.0,
+   "steel": 7850.0,
+   "felt": 300.0,
+   "paper": 900.0
+  },
+  "premissas_fora_do_json": {
+   "W1_cabeca_d": 9.0,
+   "W2_cabeca_d": 10.0,
+   "W3_cabeca_d": 9.0,
+   "W3_cabeca_h": 3.2,
+   "ponta_conica_mm": 2.5,
+   "N_furo_d": 7.0,
+   "matriz": "bloco de linóleo/MDF 9 mm, densidade do MDF",
+   "feltro_pos": "feltro 240 × 180 centrado na matriz (X 60–300, Y 60–240), igual à face G",
+   "feltro_densidade_kg_m3": 300.0,
+   "papel_densidade_kg_m3": 900.0
+  },
+  "n_corpos": 125
+ },
+ "resumo": {
+  "theta_graus": {
+   "theta_min_spec": -7.86,
+   "theta_open_spec": 104.97,
+   "theta_min_medido": -7.855,
+   "theta_open_medido": 104.968,
+   "theta_contato_pilha_padrao": 0.43,
+   "pilha_padrao_mm": 36.3,
+   "theta_alavanca_apoia_na_bandeja_fora": -4.01
+  },
+  "folgas_mm": {
+   "braco_prato_Y": 1.0,
+   "braco_torre_Y": 5.0,
+   "prato_topo_encosto_E_aberta": 10.36,
+   "prato_topo_encosto_E_min_varredura": 9.0,
+   "prato_topo_encosto_E_min_varredura_theta": 90.0,
+   "prato_batente_O_min": 38.64,
+   "prato_batente_O_theta": 104.97,
+   "prato_tiras_S_min": 3.53,
+   "prato_tiras_S_theta": -7.86,
+   "eixo_K_ponta_torre": 4.0,
+   "altura_livre_prato_aberto_sobre_pilha": 38.34,
+   "altura_total_alavanca_aberta": 1055.45,
+   "empunhadura_bancada_theta_min": 174.1,
+   "mao_bancada_theta_min_estimada": 149.1
+  },
+  "eixo_K": {
+   "preso_nas_torres": true,
+   "margem_min_mm": 70.47,
+   "D2_alinha_para_theta": [
+    0.0,
+    0.0
+   ],
+   "D2_alinha_so_perto_de_theta0": true
+  },
+  "massas_kg": {
+   "frame": 9.507,
+   "lever": 4.099,
+   "platen": 4.443,
+   "calcos_no_prato": 0.583,
+   "tray": 0.677,
+   "tray_sem_pilha": 0.412,
+   "pilha": 0.266,
+   "total": 18.726,
+   "total_sem_pilha": 18.461
+  },
+  "centro_de_massa_X_mm": {
+   "alavanca_horizontal": 310.0,
+   "alavanca_horizontal_sem_pilha": 311.9,
+   "alavanca_aberta": 174.4
+  },
+  "forca_para_tombar_kgf": 99.2,
+  "bandeja_para_em_O": true,
+  "n_interferencias": 0,
+  "interferencias_pares": [],
+  "contatos_esperados": [
+   "parafuso na madeira",
+   "pilha comprimida"
+  ]
+ },
+ "interferencias": [],
+ "estatico": {
+  "theta0_com_pilha": {
+   "theta": 0.0,
+   "curso_bandeja": 0.0,
+   "pares_testados": 7750,
+   "contatos_esperados": {
+    "parafuso na madeira": {
+     "n": 174,
+     "volume_total_mm3": 76991.9,
+     "exemplos": [
+      [
+       "A_longarina_esq",
+       "W1_longarina_em_travessa_1"
+      ],
+      [
+       "A_longarina_esq",
+       "W1_longarina_em_travessa_2"
+      ],
+      [
+       "A_longarina_esq",
+       "W1_longarina_em_travessa_3"
+      ],
+      [
+       "A_longarina_esq",
+       "W1_longarina_em_travessa_4"
+      ]
+     ]
+    },
+    "pilha comprimida": {
+     "n": 1,
+     "volume_total_mm3": 12960.8,
+     "exemplos": [
+      [
+       "Q_calco_1_18mm",
+       "R_feltro"
+      ]
+     ]
+    }
+   },
+   "interferencias": []
+  },
+  "theta_contato_com_pilha": {
+   "theta": 0.43,
+   "curso_bandeja": 0.0,
+   "pares_testados": 7750,
+   "contatos_esperados": {
+    "parafuso na madeira": {
+     "n": 174,
+     "volume_total_mm3": 76991.9,
+     "exemplos": [
+      [
+       "A_longarina_esq",
+       "W1_longarina_em_travessa_1"
+      ],
+      [
+       "A_longarina_esq",
+       "W1_longarina_em_travessa_2"
+      ],
+      [
+       "A_longarina_esq",
+       "W1_longarina_em_travessa_3"
+      ],
+      [
+       "A_longarina_esq",
+       "W1_longarina_em_travessa_4"
+      ]
+     ]
+    }
+   },
+   "interferencias": []
+  },
+  "theta_open_bandeja_dentro": {
+   "theta": 104.97,
+   "curso_bandeja": 0.0,
+   "pares_testados": 7750,
+   "contatos_esperados": {
+    "parafuso na madeira": {
+     "n": 174,
+     "volume_total_mm3": 76991.9,
+     "exemplos": [
+      [
+       "A_longarina_esq",
+       "W1_longarina_em_travessa_1"
+      ],
+      [
+       "A_longarina_esq",
+       "W1_longarina_em_travessa_2"
+      ],
+      [
+       "A_longarina_esq",
+       "W1_longarina_em_travessa_3"
+      ],
+      [
+       "A_longarina_esq",
+       "W1_longarina_em_travessa_4"
+      ]
+     ]
+    }
+   },
+   "interferencias": []
+  },
+  "theta_open_bandeja_fora": {
+   "theta": 104.97,
+   "curso_bandeja": 252.0,
+   "pares_testados": 7750,
+   "contatos_esperados": {
+    "parafuso na madeira": {
+     "n": 174,
+     "volume_total_mm3": 76991.9,
+     "exemplos": [
+      [
+       "A_longarina_esq",
+       "W1_longarina_em_travessa_1"
+      ],
+      [
+       "A_longarina_esq",
+       "W1_longarina_em_travessa_2"
+      ],
+      [
+       "A_longarina_esq",
+       "W1_longarina_em_travessa_3"
+      ],
+      [
+       "A_longarina_esq",
+       "W1_longarina_em_travessa_4"
+      ]
+     ]
+    }
+   },
+   "interferencias": []
+  }
+ },
+ "varredura": {
+  "thetas": [
+   -7.86,
+   -6.86,
+   -5.86,
+   -4.86,
+   -3.86,
+   -2.86,
+   -1.86,
+   -0.86,
+   0.0,
+   0.14,
+   0.43,
+   1.14,
+   2.14,
+   3.14,
+   4.14,
+   5.14,
+   6.14,
+   7.14,
+   8.14,
+   9.14,
+   10.14,
+   11.14,
+   12.14,
+   13.14,
+   14.14,
+   15.14,
+   16.14,
+   17.14,
+   18.14,
+   19.14,
+   20.14,
+   21.14,
+   22.14,
+   23.14,
+   24.14,
+   25.14,
+   26.14,
+   27.14,
+   28.14,
+   29.14,
+   30.14,
+   31.14,
+   32.14,
+   33.14,
+   34.14,
+   35.14,
+   36.14,
+   37.14,
+   38.14,
+   39.14,
+   40.14,
+   41.14,
+   42.14,
+   43.14,
+   44.14,
+   45.14,
+   46.14,
+   47.14,
+   48.14,
+   49.14,
+   50.14,
+   51.14,
+   52.14,
+   53.14,
+   54.14,
+   55.14,
+   56.14,
+   57.14,
+   58.14,
+   59.14,
+   60.14,
+   61.14,
+   62.14,
+   63.14,
+   64.14,
+   65.14,
+   66.14,
+   67.14,
+   68.14,
+   69.14,
+   70.14,
+   71.14,
+   72.14,
+   73.14,
+   74.14,
+   75.14,
+   76.14,
+   77.14,
+   78.14,
+   79.14,
+   80.14,
+   81.14,
+   82.14,
+   83.14,
+   84.14,
+   85.14,
+   86.14,
+   87.14,
+   88.14,
+   89.14,
+   90.0,
+   90.14,
+   91.14,
+   92.14,
+   93.14,
+   94.14,
+   95.14,
+   96.14,
+   97.14,
+   98.14,
+   99.14,
+   100.14,
+   101.14,
+   102.14,
+   103.14,
+   104.14,
+   104.97
+  ],
+  "n_angulos": 117,
+  "passo": 1.0,
+  "bandeja": "dentro, pilha padrão",
+  "pares_com_contato": [
+   {
+    "par": [
+     "Q_calco_1_18mm",
+     "R_feltro"
+    ],
+    "categoria": "pilha comprimida",
+    "esperado": true,
+    "theta_de": -7.86,
+    "theta_ate": 0.14,
+    "n_angulos": 10,
+    "volume_nominal_em_theta_de_mm3": 129397.1
+   },
+   {
+    "par": [
+     "Q_calco_1_18mm",
+     "X_matriz"
+    ],
+    "categoria": "pilha comprimida",
+    "esperado": true,
+    "theta_de": -7.86,
+    "theta_ate": -4.86,
+    "n_angulos": 4,
+    "volume_nominal_em_theta_de_mm3": 76771.0
+   },
+   {
+    "par": [
+     "Q_calco_1_18mm",
+     "X_papel"
+    ],
+    "categoria": "pilha comprimida",
+    "esperado": true,
+    "theta_de": -7.86,
+    "theta_ate": -4.86,
+    "n_angulos": 4,
+    "volume_nominal_em_theta_de_mm3": 12960.1
+   }
+  ],
+  "bandeja_fora": {
+   "theta_em_que_a_alavanca_apoia": -4.01,
+   "par": [
+    "Q_calco_1_18mm",
+    "X_papel"
+   ],
+   "nota": "com a bandeja na mesa de entrada a alavanca não chega a theta_min: apoia na bandeja/pilha"
+  }
+ },
+ "batentes": {
+  "theta_min_longarina_A": {
+   "spec": -7.86,
+   "s005": -7.864,
+   "s0025": -7.859,
+   "nominal": -7.855,
+   "analitico": -7.855
+  },
+  "theta_min_travessa_B": {
+   "spec": -7.86,
+   "s005": -7.864,
+   "s0025": -7.859,
+   "nominal": -7.855,
+   "analitico": -7.855
+  },
+  "theta_open_encosto_E": {
+   "spec": 104.97,
+   "s005": 105.013,
+   "s0025": 104.991,
+   "nominal": 104.968,
+   "analitico": 104.968
+  }
+ },
+ "bandeja_para_em_O": {
+  "todas": true,
+  "bandeja_Z": [
+   118,
+   124
+  ],
+  "batente_O_Z": [
+   118,
+   136
+  ],
+  "encosto_em_O_mm": 6.0,
+  "malha_pilha_padrao": {
+   "curso_0_sem_contato": true,
+   "curso_menos_0_5_colide": true
+  },
+  "nota": "a bandeja fica sempre sobre o tampo; os calços vão no prato, então a espessura dos calços não muda o encosto"
+ },
+ "folgas": {
+  "braco_prato_Y": {
+   "min_mm": 1.0,
+   "theta": -7.86,
+   "par": [
+    "H_braco_dir_int",
+    "F_lamina_10"
+   ],
+   "nominal_spec": 1.0
+  },
+  "braco_torre_Y": {
+   "min_mm": 5.0,
+   "theta": -7.86,
+   "par": [
+    "H_braco_esq_ext",
+    "D_torre_esq"
+   ],
+   "nominal_spec": 5.0,
+   "nota": "ocupada pelas duas arruelas M de 2,5 mm"
+  },
+  "prato_topo_encosto_E_aberta": {
+   "mm": 10.36,
+   "theta": 104.97,
+   "par": [
+    "F_lamina_01",
+    "E_encosto_1"
+   ],
+   "analitico": 10.36
+  },
+  "prato_topo_encosto_E_min_varredura": {
+   "min_mm": 9.0,
+   "theta": 90.0,
+   "par": [
+    "F_lamina_01",
+    "E_encosto_1"
+   ],
+   "analitico_theta90": 9.0
+  },
+  "prato_batente_O": {
+   "min_mm": 38.64,
+   "theta": 104.97,
+   "par": [
+    "Q_calco_1_18mm",
+    "O_batente"
+   ],
+   "nota": "prato F + G + calço Q de 18 preso sob G; batente O 18 × 18 (Z 118–136); varredura theta_min … theta_open, passo 2° (0,5° entre 80° e 100°)"
+  },
+  "prato_tiras_S": {
+   "min_mm": 3.53,
+   "theta": -7.86,
+   "par": [
+    "Q_calco_1_18mm",
+    "S_esquadro_1"
+   ],
+   "nota": "prato F + G + calço Q de 18 × esquadros S da bandeja (bandeja dentro); mesma varredura"
+  },
+  "calcos_exemplos_da_spec": [
+   {
+    "matriz": "linóleo solto 3 mm",
+    "matriz_mm": 3.2,
+    "calcos": [
+     18,
+     6
+    ],
+    "fundo_calco_Z_theta0": 130.0,
+    "theta_contato": 0.72,
+    "fundo_calco_no_contato_Z": 130.5,
+    "folga_calco_tiras_S_no_contato": 3.5,
+    "fundo_calco_Z_theta_min_sem_pilha": 124.53
+   },
+   {
+    "matriz": "linóleo ou MDF de 9 mm",
+    "matriz_mm": 9.0,
+    "calcos": [
+     18
+    ],
+    "fundo_calco_Z_theta0": 136.0,
+    "theta_contato": 0.43,
+    "fundo_calco_no_contato_Z": 136.3,
+    "folga_calco_tiras_S_no_contato": 9.3,
+    "fundo_calco_Z_theta_min_sem_pilha": 130.53
+   },
+   {
+    "matriz": "madeira de 18 mm",
+    "matriz_mm": 18.0,
+    "calcos": [
+     6,
+     3
+    ],
+    "fundo_calco_Z_theta0": 145.0,
+    "theta_contato": 0.43,
+    "fundo_calco_no_contato_Z": 145.3,
+    "folga_calco_tiras_S_no_contato": 18.3,
+    "fundo_calco_Z_theta_min_sem_pilha": 139.53
+   },
+   {
+    "matriz": "bloco de 20 a 21 mm",
+    "matriz_mm": 20.5,
+    "calcos": [
+     6
+    ],
+    "fundo_calco_Z_theta0": 148.0,
+    "theta_contato": -0.29,
+    "fundo_calco_no_contato_Z": 147.8,
+    "folga_calco_tiras_S_no_contato": 20.8,
+    "fundo_calco_Z_theta_min_sem_pilha": 142.53
+   },
+   {
+    "matriz": "altura tipográfica 23,3 mm",
+    "matriz_mm": 23.3,
+    "calcos": [
+     3
+    ],
+    "fundo_calco_Z_theta0": 151.0,
+    "theta_contato": -0.57,
+    "fundo_calco_no_contato_Z": 150.6,
+    "folga_calco_tiras_S_no_contato": 23.6,
+    "fundo_calco_Z_theta_min_sem_pilha": 145.53
+   }
+  ],
+  "calco_batente_O_X": {
+   "mm": 41.62,
+   "nota": "o calço (X a partir de 60) nunca passa sobre O (X até 18); pior caso em theta_min"
+  },
+  "eixo_K_ponta_torre": {
+   "min_mm": 4.0,
+   "theta": -7.86,
+   "par": [
+    "K_eixo",
+    "D_torre_esq"
+   ],
+   "analitico": 4.0
+  },
+  "altura_livre_prato_aberto_sobre_pilha": {
+   "mm": 38.34,
+   "fundo_do_prato_com_calco_Z": 174.64,
+   "topo_pilha_Z": 136.3,
+   "nota": "do fundo do calço Q (preso sob G) ao topo do feltro, alavanca em theta_open"
+  },
+  "altura_total_alavanca_aberta": {
+   "mm": 1055.45,
+   "quadro_sem_alavanca_mm": 380.0
+  },
+  "empunhadura_bancada_theta_min": {
+   "mm": 174.1,
+   "X_empunhadura": 939.87,
+   "frente_do_quadro_X": 840.0,
+   "mao_bancada_estimada_mm": 149.1,
+   "nota": "premissa: dedos fechados ocupam ~25 mm abaixo da barra J (45 × 36); a empunhadura fica 100 mm à frente da longarina"
+  }
+ },
+ "eixo_K": {
+  "sempre_dentro_do_contorno_das_torres": true,
+  "margem_minima_mm": 70.47,
+  "theta_da_margem_minima": 0.0,
+  "trajetoria_centro": {
+   "X": [
+    129.67,
+    180.0
+   ],
+   "Z": [
+    236.53,
+    282.0
+   ]
+  },
+  "D2_folga_diametral_mm": -0.05,
+  "D2_alinha_com_K_para_theta": [
+   0.0,
+   0.0
+  ],
+  "D2_alinha_so_perto_de_theta0": true,
+  "D2_alinhado_no_contato_com_a_pilha_padrao": false,
+  "D2_desalinhamento_no_contato_com_a_pilha_mm": 0.3,
+  "D2_desalinhamento_em_theta_min_mm": 5.48,
+  "trava_N_dir_cobre_fracao_da_secao_de_K_em_theta0": 0.449,
+  "trava_N_dir_cobre_fracao_do_pino_L": 0.449,
+  "trava_N_esq_cobre_fracao_do_pino_L": 0.449,
+  "nota": "D2 tem o mesmo Ø do furo dos outros (19) e K é 19,05: K só passa por D2 com a alavanca exatamente horizontal (montagem). Em qualquer outro theta a ponta de K (Y 278) encosta na face interna da torre (Y 282) depois de 4 mm; em theta = 0 quem segura K é a trava N direita, que cobre parte de D2"
+ },
+ "pinos_L_retidos_pelo_prato": {
+  "sempre": true,
+  "margem_minima_mm": 25.0,
+  "theta": -7.86,
+  "folga_axial_mm": 1.0
+ },
+ "massas": {
+  "por_grupo_kg": {
+   "frame": 9.507,
+   "lever": 4.099,
+   "platen": 4.443,
+   "tray": 0.677,
+   "tray_sem_pilha": 0.412,
+   "pilha_matriz_papel_feltro": 0.266,
+   "parafusos": 0.608,
+   "aco_total": 1.552,
+   "total": 18.726,
+   "total_sem_pilha": 18.461,
+   "calcos_Q_no_prato": 0.583,
+   "prato_madeira_F_G": 3.287,
+   "alavanca_madeira_H_I": 3.574,
+   "spec_design_massas_kg": {
+    "prato": 3.3,
+    "alavanca": 3.6,
+    "conjunto": 17.0
+   }
+  },
+  "por_peca": [
+   {
+    "peca": "A_longarina_esq",
+    "rotulo": "A",
+    "grupo": "frame",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 1512.0,
+    "massa_kg": 0.9072,
+    "centroide_mm": [
+     420.0,
+     27.0,
+     50.0
+    ]
+   },
+   {
+    "peca": "A_longarina_dir",
+    "rotulo": "A",
+    "grupo": "frame",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 1512.0,
+    "massa_kg": 0.9072,
+    "centroide_mm": [
+     420.0,
+     273.0,
+     50.0
+    ]
+   },
+   {
+    "peca": "B_travessa_01",
+    "rotulo": "B",
+    "grupo": "frame",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 410.4,
+    "massa_kg": 0.2462,
+    "centroide_mm": [
+     9.0,
+     150.0,
+     50.0
+    ]
+   },
+   {
+    "peca": "B_travessa_02",
+    "rotulo": "B",
+    "grupo": "frame",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 410.4,
+    "massa_kg": 0.2462,
+    "centroide_mm": [
+     72.0,
+     150.0,
+     50.0
+    ]
+   },
+   {
+    "peca": "B_travessa_03",
+    "rotulo": "B",
+    "grupo": "frame",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 410.4,
+    "massa_kg": 0.2462,
+    "centroide_mm": [
+     108.0,
+     150.0,
+     50.0
+    ]
+   },
+   {
+    "peca": "B_travessa_04",
+    "rotulo": "B",
+    "grupo": "frame",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 410.4,
+    "massa_kg": 0.2462,
+    "centroide_mm": [
+     144.0,
+     150.0,
+     50.0
+    ]
+   },
+   {
+    "peca": "B_travessa_05",
+    "rotulo": "B",
+    "grupo": "frame",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 410.4,
+    "massa_kg": 0.2462,
+    "centroide_mm": [
+     180.0,
+     150.0,
+     50.0
+    ]
+   },
+   {
+    "peca": "B_travessa_06",
+    "rotulo": "B",
+    "grupo": "frame",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 410.4,
+    "massa_kg": 0.2462,
+    "centroide_mm": [
+     216.0,
+     150.0,
+     50.0
+    ]
+   },
+   {
+    "peca": "B_travessa_07",
+    "rotulo": "B",
+    "grupo": "frame",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 410.4,
+    "massa_kg": 0.2462,
+    "centroide_mm": [
+     252.0,
+     150.0,
+     50.0
+    ]
+   },
+   {
+    "peca": "B_travessa_08",
+    "rotulo": "B",
+    "grupo": "frame",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 410.4,
+    "massa_kg": 0.2462,
+    "centroide_mm": [
+     288.0,
+     150.0,
+     50.0
+    ]
+   },
+   {
+    "peca": "B_travessa_09",
+    "rotulo": "B",
+    "grupo": "frame",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 410.4,
+    "massa_kg": 0.2462,
+    "centroide_mm": [
+     400.0,
+     150.0,
+     50.0
+    ]
+   },
+   {
+    "peca": "B_travessa_10",
+    "rotulo": "B",
+    "grupo": "frame",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 410.4,
+    "massa_kg": 0.2462,
+    "centroide_mm": [
+     591.0,
+     150.0,
+     50.0
+    ]
+   },
+   {
+    "peca": "B_travessa_11",
+    "rotulo": "B",
+    "grupo": "frame",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 410.4,
+    "massa_kg": 0.2462,
+    "centroide_mm": [
+     831.0,
+     150.0,
+     50.0
+    ]
+   },
+   {
+    "peca": "C_tampo",
+    "rotulo": "C",
+    "grupo": "frame",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 2851.2,
+    "massa_kg": 1.7107,
+    "centroide_mm": [
+     300.0,
+     150.0,
+     109.0
+    ]
+   },
+   {
+    "peca": "D_torre_esq",
+    "rotulo": "D",
+    "grupo": "frame",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 1773.3,
+    "massa_kg": 1.064,
+    "centroide_mm": [
+     130.0,
+     9.0,
+     189.9
+    ]
+   },
+   {
+    "peca": "D_torre_dir",
+    "rotulo": "D",
+    "grupo": "frame",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 1768.2,
+    "massa_kg": 1.0609,
+    "centroide_mm": [
+     129.8,
+     291.0,
+     189.7
+    ]
+   },
+   {
+    "peca": "E_encosto_1",
+    "rotulo": "E",
+    "grupo": "frame",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 171.07,
+    "massa_kg": 0.1026,
+    "centroide_mm": [
+     33.0,
+     150.0,
+     349.0
+    ]
+   },
+   {
+    "peca": "E_encosto_2",
+    "rotulo": "E",
+    "grupo": "frame",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 171.07,
+    "massa_kg": 0.1026,
+    "centroide_mm": [
+     51.0,
+     150.0,
+     349.0
+    ]
+   },
+   {
+    "peca": "O_batente",
+    "rotulo": "O",
+    "grupo": "frame",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 85.54,
+    "massa_kg": 0.0513,
+    "centroide_mm": [
+     9.0,
+     150.0,
+     127.0
+    ]
+   },
+   {
+    "peca": "L_pino_esq",
+    "rotulo": "L",
+    "grupo": "frame",
+    "tipo": "ferragem",
+    "material": "steel",
+    "volume_cm3": 16.81,
+    "massa_kg": 0.132,
+    "centroide_mm": [
+     140.0,
+     29.5,
+     242.0
+    ]
+   },
+   {
+    "peca": "L_pino_dir",
+    "rotulo": "L",
+    "grupo": "frame",
+    "tipo": "ferragem",
+    "material": "steel",
+    "volume_cm3": 16.81,
+    "massa_kg": 0.132,
+    "centroide_mm": [
+     140.0,
+     270.5,
+     242.0
+    ]
+   },
+   {
+    "peca": "M_arruela_1",
+    "rotulo": "M",
+    "grupo": "frame",
+    "tipo": "ferragem",
+    "material": "steel",
+    "volume_cm3": 1.9,
+    "massa_kg": 0.0149,
+    "centroide_mm": [
+     140.0,
+     19.3,
+     242.0
+    ]
+   },
+   {
+    "peca": "M_arruela_2",
+    "rotulo": "M",
+    "grupo": "frame",
+    "tipo": "ferragem",
+    "material": "steel",
+    "volume_cm3": 1.9,
+    "massa_kg": 0.0149,
+    "centroide_mm": [
+     140.0,
+     21.8,
+     242.0
+    ]
+   },
+   {
+    "peca": "M_arruela_3",
+    "rotulo": "M",
+    "grupo": "frame",
+    "tipo": "ferragem",
+    "material": "steel",
+    "volume_cm3": 1.9,
+    "massa_kg": 0.0149,
+    "centroide_mm": [
+     140.0,
+     278.3,
+     242.0
+    ]
+   },
+   {
+    "peca": "M_arruela_4",
+    "rotulo": "M",
+    "grupo": "frame",
+    "tipo": "ferragem",
+    "material": "steel",
+    "volume_cm3": 1.9,
+    "massa_kg": 0.0149,
+    "centroide_mm": [
+     140.0,
+     280.8,
+     242.0
+    ]
+   },
+   {
+    "peca": "N_trava_esq",
+    "rotulo": "N",
+    "grupo": "frame",
+    "tipo": "ferragem",
+    "material": "steel",
+    "volume_cm3": 3.05,
+    "massa_kg": 0.0239,
+    "centroide_mm": [
+     140.0,
+     -1.3,
+     222.0
+    ]
+   },
+   {
+    "peca": "W3_trava_esq",
+    "rotulo": "W3",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.42,
+    "massa_kg": 0.0033,
+    "centroide_mm": [
+     140.0,
+     0.8,
+     222.0
+    ]
+   },
+   {
+    "peca": "N_trava_dir",
+    "rotulo": "N",
+    "grupo": "frame",
+    "tipo": "ferragem",
+    "material": "steel",
+    "volume_cm3": 3.05,
+    "massa_kg": 0.0239,
+    "centroide_mm": [
+     160.0,
+     301.3,
+     242.0
+    ]
+   },
+   {
+    "peca": "W3_trava_dir",
+    "rotulo": "W3",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.42,
+    "massa_kg": 0.0033,
+    "centroide_mm": [
+     160.0,
+     299.2,
+     242.0
+    ]
+   },
+   {
+    "peca": "H_braco_esq_ext",
+    "rotulo": "H",
+    "grupo": "lever",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 1415.4,
+    "massa_kg": 0.8492,
+    "centroide_mm": [
+     532.7,
+     32.0,
+     242.0
+    ]
+   },
+   {
+    "peca": "H_braco_esq_int",
+    "rotulo": "H",
+    "grupo": "lever",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 1415.4,
+    "massa_kg": 0.8492,
+    "centroide_mm": [
+     532.7,
+     50.0,
+     242.0
+    ]
+   },
+   {
+    "peca": "H_braco_dir_int",
+    "rotulo": "H",
+    "grupo": "lever",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 1415.4,
+    "massa_kg": 0.8492,
+    "centroide_mm": [
+     532.7,
+     250.0,
+     242.0
+    ]
+   },
+   {
+    "peca": "H_braco_dir_ext",
+    "rotulo": "H",
+    "grupo": "lever",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 1415.4,
+    "massa_kg": 0.8492,
+    "centroide_mm": [
+     532.7,
+     268.0,
+     242.0
+    ]
+   },
+   {
+    "peca": "I_travessa",
+    "rotulo": "I",
+    "grupo": "lever",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 294.84,
+    "massa_kg": 0.1769,
+    "centroide_mm": [
+     590.0,
+     150.0,
+     242.0
+    ]
+   },
+   {
+    "peca": "J_empunhadura_1",
+    "rotulo": "J",
+    "grupo": "lever",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 364.5,
+    "massa_kg": 0.2187,
+    "centroide_mm": [
+     940.0,
+     150.0,
+     296.0
+    ]
+   },
+   {
+    "peca": "J_empunhadura_2",
+    "rotulo": "J",
+    "grupo": "lever",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 364.5,
+    "massa_kg": 0.2187,
+    "centroide_mm": [
+     940.0,
+     150.0,
+     314.0
+    ]
+   },
+   {
+    "peca": "F_lamina_01",
+    "rotulo": "F",
+    "grupo": "platen",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 470.1,
+    "massa_kg": 0.2821,
+    "centroide_mm": [
+     180.0,
+     69.0,
+     226.8
+    ]
+   },
+   {
+    "peca": "F_lamina_02",
+    "rotulo": "F",
+    "grupo": "platen",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 470.1,
+    "massa_kg": 0.2821,
+    "centroide_mm": [
+     180.0,
+     87.0,
+     226.8
+    ]
+   },
+   {
+    "peca": "F_lamina_03",
+    "rotulo": "F",
+    "grupo": "platen",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 470.1,
+    "massa_kg": 0.2821,
+    "centroide_mm": [
+     180.0,
+     105.0,
+     226.8
+    ]
+   },
+   {
+    "peca": "F_lamina_04",
+    "rotulo": "F",
+    "grupo": "platen",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 470.1,
+    "massa_kg": 0.2821,
+    "centroide_mm": [
+     180.0,
+     123.0,
+     226.8
+    ]
+   },
+   {
+    "peca": "F_lamina_05",
+    "rotulo": "F",
+    "grupo": "platen",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 470.1,
+    "massa_kg": 0.2821,
+    "centroide_mm": [
+     180.0,
+     141.0,
+     226.8
+    ]
+   },
+   {
+    "peca": "F_lamina_06",
+    "rotulo": "F",
+    "grupo": "platen",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 470.1,
+    "massa_kg": 0.2821,
+    "centroide_mm": [
+     180.0,
+     159.0,
+     226.8
+    ]
+   },
+   {
+    "peca": "F_lamina_07",
+    "rotulo": "F",
+    "grupo": "platen",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 470.1,
+    "massa_kg": 0.2821,
+    "centroide_mm": [
+     180.0,
+     177.0,
+     226.8
+    ]
+   },
+   {
+    "peca": "F_lamina_08",
+    "rotulo": "F",
+    "grupo": "platen",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 470.1,
+    "massa_kg": 0.2821,
+    "centroide_mm": [
+     180.0,
+     195.0,
+     226.8
+    ]
+   },
+   {
+    "peca": "F_lamina_09",
+    "rotulo": "F",
+    "grupo": "platen",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 470.1,
+    "massa_kg": 0.2821,
+    "centroide_mm": [
+     180.0,
+     213.0,
+     226.8
+    ]
+   },
+   {
+    "peca": "F_lamina_10",
+    "rotulo": "F",
+    "grupo": "platen",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 470.1,
+    "massa_kg": 0.2821,
+    "centroide_mm": [
+     180.0,
+     231.0,
+     226.8
+    ]
+   },
+   {
+    "peca": "G_face",
+    "rotulo": "G",
+    "grupo": "platen",
+    "tipo": "peca",
+    "material": "ply",
+    "volume_cm3": 777.6,
+    "massa_kg": 0.4666,
+    "centroide_mm": [
+     180.0,
+     150.0,
+     163.0
+    ]
+   },
+   {
+    "peca": "K_eixo",
+    "rotulo": "K",
+    "grupo": "platen",
+    "tipo": "ferragem",
+    "material": "steel",
+    "volume_cm3": 72.94,
+    "massa_kg": 0.5726,
+    "centroide_mm": [
+     180.0,
+     150.0,
+     242.0
+    ]
+   },
+   {
+    "peca": "W1_longarina_em_travessa_1",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     288.0,
+     40.9,
+     30.0
+    ]
+   },
+   {
+    "peca": "W1_longarina_em_travessa_2",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     288.0,
+     40.9,
+     70.0
+    ]
+   },
+   {
+    "peca": "W1_longarina_em_travessa_3",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     400.0,
+     40.9,
+     30.0
+    ]
+   },
+   {
+    "peca": "W1_longarina_em_travessa_4",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     400.0,
+     40.9,
+     70.0
+    ]
+   },
+   {
+    "peca": "W1_longarina_em_travessa_5",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     591.0,
+     40.9,
+     30.0
+    ]
+   },
+   {
+    "peca": "W1_longarina_em_travessa_6",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     591.0,
+     40.9,
+     70.0
+    ]
+   },
+   {
+    "peca": "W1_longarina_em_travessa_7",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     831.0,
+     40.9,
+     30.0
+    ]
+   },
+   {
+    "peca": "W1_longarina_em_travessa_8",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     831.0,
+     40.9,
+     70.0
+    ]
+   },
+   {
+    "peca": "W1_longarina_em_travessa_9",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     288.0,
+     259.1,
+     30.0
+    ]
+   },
+   {
+    "peca": "W1_longarina_em_travessa_10",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     288.0,
+     259.1,
+     70.0
+    ]
+   },
+   {
+    "peca": "W1_longarina_em_travessa_11",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     400.0,
+     259.1,
+     30.0
+    ]
+   },
+   {
+    "peca": "W1_longarina_em_travessa_12",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     400.0,
+     259.1,
+     70.0
+    ]
+   },
+   {
+    "peca": "W1_longarina_em_travessa_13",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     591.0,
+     259.1,
+     30.0
+    ]
+   },
+   {
+    "peca": "W1_longarina_em_travessa_14",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     591.0,
+     259.1,
+     70.0
+    ]
+   },
+   {
+    "peca": "W1_longarina_em_travessa_15",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     831.0,
+     259.1,
+     30.0
+    ]
+   },
+   {
+    "peca": "W1_longarina_em_travessa_16",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     831.0,
+     259.1,
+     70.0
+    ]
+   },
+   {
+    "peca": "W1_tampo_em_travessa_17",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     9.0,
+     80.0,
+     94.1
+    ]
+   },
+   {
+    "peca": "W1_tampo_em_travessa_18",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     9.0,
+     220.0,
+     94.1
+    ]
+   },
+   {
+    "peca": "W1_tampo_em_travessa_19",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     72.0,
+     80.0,
+     94.1
+    ]
+   },
+   {
+    "peca": "W1_tampo_em_travessa_20",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     72.0,
+     220.0,
+     94.1
+    ]
+   },
+   {
+    "peca": "W1_tampo_em_travessa_21",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     180.0,
+     80.0,
+     94.1
+    ]
+   },
+   {
+    "peca": "W1_tampo_em_travessa_22",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     180.0,
+     220.0,
+     94.1
+    ]
+   },
+   {
+    "peca": "W1_tampo_em_travessa_23",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     288.0,
+     80.0,
+     94.1
+    ]
+   },
+   {
+    "peca": "W1_tampo_em_travessa_24",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     288.0,
+     220.0,
+     94.1
+    ]
+   },
+   {
+    "peca": "W1_tampo_em_travessa_25",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     400.0,
+     80.0,
+     94.1
+    ]
+   },
+   {
+    "peca": "W1_tampo_em_travessa_26",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     400.0,
+     220.0,
+     94.1
+    ]
+   },
+   {
+    "peca": "W1_tampo_em_travessa_27",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     591.0,
+     80.0,
+     94.1
+    ]
+   },
+   {
+    "peca": "W1_tampo_em_travessa_28",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     591.0,
+     220.0,
+     94.1
+    ]
+   },
+   {
+    "peca": "W1_torre_em_encosto_29",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     33.0,
+     22.9,
+     349.0
+    ]
+   },
+   {
+    "peca": "W1_torre_em_encosto_30",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     51.0,
+     22.9,
+     349.0
+    ]
+   },
+   {
+    "peca": "W1_torre_em_encosto_31",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     33.0,
+     277.1,
+     349.0
+    ]
+   },
+   {
+    "peca": "W1_torre_em_encosto_32",
+    "rotulo": "W1",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 0.81,
+    "massa_kg": 0.0064,
+    "centroide_mm": [
+     51.0,
+     277.1,
+     349.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_33",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     9.0,
+     32.7,
+     30.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_34",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     9.0,
+     32.7,
+     70.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_35",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     72.0,
+     32.7,
+     30.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_36",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     72.0,
+     32.7,
+     70.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_37",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     108.0,
+     32.7,
+     30.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_38",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     108.0,
+     32.7,
+     70.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_39",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     144.0,
+     32.7,
+     30.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_40",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     144.0,
+     32.7,
+     70.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_41",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     180.0,
+     32.7,
+     30.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_42",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     180.0,
+     32.7,
+     70.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_43",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     216.0,
+     32.7,
+     30.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_44",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     216.0,
+     32.7,
+     70.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_45",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     252.0,
+     32.7,
+     30.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_46",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     252.0,
+     32.7,
+     70.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_47",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     9.0,
+     267.3,
+     30.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_48",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     9.0,
+     267.3,
+     70.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_49",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     72.0,
+     267.3,
+     30.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_50",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     72.0,
+     267.3,
+     70.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_51",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     108.0,
+     267.3,
+     30.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_52",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     108.0,
+     267.3,
+     70.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_53",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     144.0,
+     267.3,
+     30.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_54",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     144.0,
+     267.3,
+     70.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_55",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     180.0,
+     267.3,
+     30.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_56",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     180.0,
+     267.3,
+     70.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_57",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     216.0,
+     267.3,
+     30.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_58",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     216.0,
+     267.3,
+     70.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_59",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     252.0,
+     267.3,
+     30.0
+    ]
+   },
+   {
+    "peca": "W2_torre_longarina_travessa_60",
+    "rotulo": "W2",
+    "grupo": "frame",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     252.0,
+     267.3,
+     70.0
+    ]
+   },
+   {
+    "peca": "W2_braço_em_travessa_I_61",
+    "rotulo": "W2",
+    "grupo": "lever",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     590.0,
+     55.7,
+     220.0
+    ]
+   },
+   {
+    "peca": "W2_braço_em_travessa_I_62",
+    "rotulo": "W2",
+    "grupo": "lever",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     590.0,
+     55.7,
+     264.0
+    ]
+   },
+   {
+    "peca": "W2_braço_em_travessa_I_63",
+    "rotulo": "W2",
+    "grupo": "lever",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     590.0,
+     244.3,
+     220.0
+    ]
+   },
+   {
+    "peca": "W2_braço_em_travessa_I_64",
+    "rotulo": "W2",
+    "grupo": "lever",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     590.0,
+     244.3,
+     264.0
+    ]
+   },
+   {
+    "peca": "W2_empunhadura_em_braço_65",
+    "rotulo": "W2",
+    "grupo": "lever",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     931.0,
+     32.0,
+     290.3
+    ]
+   },
+   {
+    "peca": "W2_empunhadura_em_braço_66",
+    "rotulo": "W2",
+    "grupo": "lever",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     949.0,
+     50.0,
+     290.3
+    ]
+   },
+   {
+    "peca": "W2_empunhadura_em_braço_67",
+    "rotulo": "W2",
+    "grupo": "lever",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     949.0,
+     250.0,
+     290.3
+    ]
+   },
+   {
+    "peca": "W2_empunhadura_em_braço_68",
+    "rotulo": "W2",
+    "grupo": "lever",
+    "tipo": "parafuso",
+    "material": "steel",
+    "volume_cm3": 1.4,
+    "massa_kg": 0.011,
+    "centroide_mm": [
+     931.0,
+     268.0,
+     290.3
+    ]
+   },
+   {
+    "peca": "Q_calco_1_18mm",
+    "rotulo": "Q",
+    "grupo": "platen",
+    "tipo": "peca",
+    "material": "mdf",
+    "volume_cm3": 777.6,
+    "massa_kg": 0.5832,
+    "centroide_mm": [
+     180.0,
+     150.0,
+     145.0
+    ]
+   },
+   {
+    "peca": "P_bandeja",
+    "rotulo": "P",
+    "grupo": "tray",
+    "tipo": "peca",
+    "material": "mdf",
+    "volume_cm3": 514.8,
+    "massa_kg": 0.3861,
+    "centroide_mm": [
+     183.0,
+     150.0,
+     121.0
+    ]
+   },
+   {
+    "peca": "S_esquadro_1",
+    "rotulo": "S",
+    "grupo": "tray",
+    "tipo": "peca",
+    "material": "mdf",
+    "volume_cm3": 6.28,
+    "massa_kg": 0.0047,
+    "centroide_mm": [
+     68.5,
+     143.5,
+     125.5
+    ]
+   },
+   {
+    "peca": "S_esquadro_2",
+    "rotulo": "S",
+    "grupo": "tray",
+    "tipo": "peca",
+    "material": "mdf",
+    "volume_cm3": 4.87,
+    "massa_kg": 0.0037,
+    "centroide_mm": [
+     137.5,
+     69.5,
+     125.5
+    ]
+   },
+   {
+    "peca": "S_esquadro_3",
+    "rotulo": "S",
+    "grupo": "tray",
+    "tipo": "peca",
+    "material": "mdf",
+    "volume_cm3": 10.53,
+    "massa_kg": 0.0079,
+    "centroide_mm": [
+     24.8,
+     150.0,
+     125.5
+    ]
+   },
+   {
+    "peca": "S_esquadro_4",
+    "rotulo": "S",
+    "grupo": "tray",
+    "tipo": "peca",
+    "material": "mdf",
+    "volume_cm3": 12.64,
+    "massa_kg": 0.0095,
+    "centroide_mm": [
+     115.8,
+     32.5,
+     125.5
+    ]
+   },
+   {
+    "peca": "X_matriz",
+    "rotulo": "matriz",
+    "grupo": "tray",
+    "tipo": "pilha",
+    "material": "mdf",
+    "volume_cm3": 279.72,
+    "massa_kg": 0.2098,
+    "centroide_mm": [
+     180.0,
+     150.0,
+     128.5
+    ]
+   },
+   {
+    "peca": "X_papel",
+    "rotulo": "papel",
+    "grupo": "tray",
+    "tipo": "pilha",
+    "material": "paper",
+    "volume_cm3": 18.71,
+    "massa_kg": 0.0168,
+    "centroide_mm": [
+     180.0,
+     150.0,
+     133.2
+    ]
+   },
+   {
+    "peca": "R_feltro",
+    "rotulo": "R",
+    "grupo": "tray",
+    "tipo": "pilha",
+    "material": "felt",
+    "volume_cm3": 129.6,
+    "massa_kg": 0.0389,
+    "centroide_mm": [
+     180.0,
+     150.0,
+     134.8
+    ]
+   }
+  ]
+ },
+ "centro_de_massa": {
+  "alavanca_horizontal_theta0": {
+   "X": 310.0,
+   "Y": 149.9,
+   "Z": 163.8,
+   "massa_kg": 18.726
+  },
+  "alavanca_horizontal_sem_pilha": {
+   "X": 311.9,
+   "Z": 164.3,
+   "massa_kg": 18.461
+  },
+  "alavanca_aberta_theta_open": {
+   "X": 174.4,
+   "Z": 264.8
+  },
+  "alavanca_so": {
+   "X_theta0": 583.6,
+   "Z_theta0": 249.2,
+   "massa_kg": 4.099
+  },
+  "prato_so": {
+   "X_theta0": 180.0,
+   "Z_theta0": 211.3,
+   "massa_kg": 4.443
+  },
+  "apoio_na_bancada_X": [
+   0.0,
+   840.0
+  ],
+  "tombamento": {
+   "forca_na_empunhadura_para_tombar_para_a_frente_kgf": 99.2,
+   "braco_empunhadura_alem_da_frente_mm": 100.0,
+   "nota": "momento em torno da aresta da frente (X 840): F·(940 − 840) = P·(840 − X_cg); a força no prato é interna"
+  }
+ },
+ "observacoes_especificacao": [
+  {
+   "tipo": "ajuste",
+   "onde": "L e K em D1, H1, H2, F1, D2 (todos Ø19)",
+   "texto": "a spec diz que a barra de 3/4\" (Ø19,05) \"entra justa nas lâminas do prato e gira nos braços e nas torres\", mas todos os furos têm o mesmo Ø19,0: no papel é interferência de 0,05 mm no diâmetro também onde a barra precisa girar (H1, H2, D1). Na prática a broca chata abre 19,1–19,4 em compensado e o eixo gira, mas o modelo não tem folga. Sugestão: furar os braços (H1, H2) e as torres (D1) com folga (por exemplo 3/4\" e passar a broca duas vezes, ou 20 mm), mantendo F1 justo."
+  },
+  {
+   "tipo": "retenção",
+   "onde": "eixo K × furo D2 × trava N direita",
+   "texto": "D2 (Ø19) só fica coaxial com K em theta = 0 (com Ø19 contra 19,05 não há folga para desalinhamento): K entra por D2 na montagem com a alavanca exatamente horizontal. No aperto com a pilha padrão (theta = 0,43°) o desalinhamento é 0,30 mm e K fica preso pela torre; em theta = 0 só a trava N direita segura K, cobrindo 45% da seção dele. A trava N cobre 45% (dir.) e 45% (esq.) da seção dos pinos L; basta para retê-los."
+  },
+  {
+   "tipo": "conferido",
+   "onde": "calços Q sob G × batente O e tiras S; bandeja × O",
+   "texto": "com o calço de 18 preso sob G, a menor folga do prato (F, G, Q) até o batente O é 38,64 mm (theta 104,97°, Q_calco_1_18mm × O_batente) e até as tiras S é 3,53 mm (theta -7,86°, Q_calco_1_18mm × S_esquadro_1), em theta_min sem pilha. Nos exemplos da spec o calço para no feltro antes: a menor folga calço × tiras S no contato é 3,50 mm (matriz 3,2 mm, calços 18+6); por isso as tiras S de 3 mm nunca são prensadas. Só sem matriz e com calços grossos (18+6 ou mais) o calço desceria abaixo do topo das tiras (com 18+6 em theta_min o fundo vai a Z 124,53, tiras até Z 127). Em X o calço fica 41,62 mm além de O. A bandeja fica sempre no tampo e encosta 6,00 mm de altura em O, qualquer que seja o calço."
+  },
+  {
+   "tipo": "janela de pilha",
+   "onde": "stack.window 33–43 mm",
+   "texto": "pela geometria rígida a face G toca pilhas de 33 mm em theta = -4,30° e de 43 mm em 10,08°; theta_min (-7,86°) deixaria descer até 30,53 mm. A margem até theta_min (3,56°) é o curso reservado à deformação da prensa sob carga, como diz a spec."
+  },
+  {
+   "tipo": "registro",
+   "onde": "esquadros S do papel",
+   "texto": "as tiras S do papel têm 3 mm; com matriz de 9 mm a folha fica 6 mm acima delas (o registro só funciona encostando a folha na tira com a mão). Para matriz de 3 mm a altura confere."
+  },
+  {
+   "tipo": "montagem",
+   "onde": "W1 tampo_em_travessa em X 9",
+   "texto": "os dois parafusos em X 9 (travessa B de X 0–18) ficam sob o batente O: precisam entrar antes de colar O."
+  },
+  {
+   "tipo": "omissão",
+   "onde": "W3 e W4",
+   "texto": "W3 não tem posição na spec (modelado no centro das travas N, comprimento lido do nome); W4 (grampos de colagem) não tem posições e não foi modelado."
+  },
+  {
+   "tipo": "uso",
+   "onde": "alavanca com a bandeja fora",
+   "texto": "com a bandeja na mesa de entrada a alavanca só desce até theta = -4,01° (Q_calco_1_18mm × X_papel): não abaixe a alavanca com a bandeja fora."
+  }
+ ],
+ "contatos_esperados": {
+  "parafuso na madeira": {
+   "n_pares": 174,
+   "pares": [
+    [
+     "A_longarina_dir",
+     "W1_longarina_em_travessa_10"
+    ],
+    [
+     "A_longarina_dir",
+     "W1_longarina_em_travessa_11"
+    ],
+    [
+     "A_longarina_dir",
+     "W1_longarina_em_travessa_12"
+    ],
+    [
+     "A_longarina_dir",
+     "W1_longarina_em_travessa_13"
+    ],
+    [
+     "A_longarina_dir",
+     "W1_longarina_em_travessa_14"
+    ],
+    [
+     "A_longarina_dir",
+     "W1_longarina_em_travessa_15"
+    ],
+    [
+     "A_longarina_dir",
+     "W1_longarina_em_travessa_16"
+    ],
+    [
+     "A_longarina_dir",
+     "W1_longarina_em_travessa_9"
+    ],
+    [
+     "A_longarina_dir",
+     "W2_torre_longarina_travessa_47"
+    ],
+    [
+     "A_longarina_dir",
+     "W2_torre_longarina_travessa_48"
+    ],
+    [
+     "A_longarina_dir",
+     "W2_torre_longarina_travessa_49"
+    ],
+    [
+     "A_longarina_dir",
+     "W2_torre_longarina_travessa_50"
+    ],
+    [
+     "A_longarina_dir",
+     "W2_torre_longarina_travessa_51"
+    ],
+    [
+     "A_longarina_dir",
+     "W2_torre_longarina_travessa_52"
+    ],
+    [
+     "A_longarina_dir",
+     "W2_torre_longarina_travessa_53"
+    ],
+    [
+     "A_longarina_dir",
+     "W2_torre_longarina_travessa_54"
+    ],
+    [
+     "A_longarina_dir",
+     "W2_torre_longarina_travessa_55"
+    ],
+    [
+     "A_longarina_dir",
+     "W2_torre_longarina_travessa_56"
+    ],
+    [
+     "A_longarina_dir",
+     "W2_torre_longarina_travessa_57"
+    ],
+    [
+     "A_longarina_dir",
+     "W2_torre_longarina_travessa_58"
+    ],
+    [
+     "A_longarina_dir",
+     "W2_torre_longarina_travessa_59"
+    ],
+    [
+     "A_longarina_dir",
+     "W2_torre_longarina_travessa_60"
+    ],
+    [
+     "A_longarina_esq",
+     "W1_longarina_em_travessa_1"
+    ],
+    [
+     "A_longarina_esq",
+     "W1_longarina_em_travessa_2"
+    ],
+    [
+     "A_longarina_esq",
+     "W1_longarina_em_travessa_3"
+    ],
+    [
+     "A_longarina_esq",
+     "W1_longarina_em_travessa_4"
+    ],
+    [
+     "A_longarina_esq",
+     "W1_longarina_em_travessa_5"
+    ],
+    [
+     "A_longarina_esq",
+     "W1_longarina_em_travessa_6"
+    ],
+    [
+     "A_longarina_esq",
+     "W1_longarina_em_travessa_7"
+    ],
+    [
+     "A_longarina_esq",
+     "W1_longarina_em_travessa_8"
+    ],
+    [
+     "A_longarina_esq",
+     "W2_torre_longarina_travessa_33"
+    ],
+    [
+     "A_longarina_esq",
+     "W2_torre_longarina_travessa_34"
+    ],
+    [
+     "A_longarina_esq",
+     "W2_torre_longarina_travessa_35"
+    ],
+    [
+     "A_longarina_esq",
+     "W2_torre_longarina_travessa_36"
+    ],
+    [
+     "A_longarina_esq",
+     "W2_torre_longarina_travessa_37"
+    ],
+    [
+     "A_longarina_esq",
+     "W2_torre_longarina_travessa_38"
+    ],
+    [
+     "A_longarina_esq",
+     "W2_torre_longarina_travessa_39"
+    ],
+    [
+     "A_longarina_esq",
+     "W2_torre_longarina_travessa_40"
+    ],
+    [
+     "A_longarina_esq",
+     "W2_torre_longarina_travessa_41"
+    ],
+    [
+     "A_longarina_esq",
+     "W2_torre_longarina_travessa_42"
+    ]
+   ]
+  },
+  "pilha comprimida": {
+   "n_pares": 3,
+   "pares": [
+    [
+     "Q_calco_1_18mm",
+     "R_feltro"
+    ],
+    [
+     "Q_calco_1_18mm",
+     "X_matriz"
+    ],
+    [
+     "Q_calco_1_18mm",
+     "X_papel"
+    ]
+   ]
+  }
+ }
+}
